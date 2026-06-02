@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WZTI人格测试 - 王者荣耀版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Landing Page */
+        .landing {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .landing-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .landing h1 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #4a90d9, #f5c842);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .landing .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 35px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid #e9ecef;
+        }
+
+        .hero-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #5b9bd5, #4a90d9);
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.15em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(91,155,213,0.4);
+            font-weight: bold;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(91,155,213,0.5);
+        }
+
+        .landing-footer {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 40px;
+        }
+
+        /* Quiz Page */
+        .quiz {
+            display: none;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5b9bd5, #4a90d9);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: white;
+            color: #333;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .question-number {
+            font-size: 0.85em;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 22px;
+            color: #2d3436;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            border-color: #7ab7e8;
+            background: #f0f7ff;
+        }
+
+        .option.selected {
+            border-color: #5b9bd5;
+            background: #e8f2fc;
+            color: #2c77b8;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #5b9bd5, #4a90d9);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.05em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91,155,213,0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .error {
+            background: rgba(91,155,213,0.2);
+            color: #2c77b8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Result Page */
+        .result {
+            display: none;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            color: #333;
+        }
+
+        .result-header {
+            background: white;
+            color: #333;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .result-header h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #4a90d9, #f5c842);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-header .subtitle {
+            opacity: 0.7;
+            font-size: 1em;
+            color: #666;
+        }
+
+        .hero-image-container {
+            padding: 30px;
+            text-align: center;
+            background: #fafbfc;
+        }
+
+        .hero-image {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            border: 4px solid white;
+        }
+
+        .hero-name {
+            font-size: 2.2em;
+            color: #2d3436;
+            margin: 20px 0 10px;
+            font-weight: bold;
+        }
+
+        .result-content {
+            padding: 35px 30px;
+        }
+
+        .analysis-section {
+            margin-bottom: 25px;
+        }
+
+        .analysis-section h2 {
+            color: #2d3436;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #5b9bd5;
+            display: inline-block;
+        }
+
+        .analysis-text {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 22px;
+            font-size: 0.95em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #5b9bd5, #4a90d9);
+            color: white;
+            box-shadow: 0 5px 15px rgba(91,155,213,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91,155,213,0.5);
+        }
+
+        .btn-secondary {
+            background: #f1f3f4;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background: #e8eaed;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 600px) {
+            .landing h1 {
+                font-size: 1.8em;
+            }
+
+            .hero-name {
+                font-size: 2em;
+            }
+
+            .hero-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing" class="landing">
+            <div class="landing-card">
+                <div class="hero-preview"><img src="封面.jpg" alt="WZTI"></div>
+                <h1>WZTI人格测试</h1>
+                <p class="subtitle">王者荣耀人格类型指标 · Wangzhe Type Indicator<br>28道题，测出你在王者峡谷的真实灵魂</p>
+                <button class="start-btn" onclick="startQuiz()">⚡ 开始测试</button>
+            </div>
+            <div class="landing-footer">
+                <p>灵感来源：MBTI人格测试</p>
+                <p>主题：王者荣耀 · Honor of Kings</p>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz" class="quiz">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="questionsContainer"></div>
+
+            <button class="submit-btn" onclick="submitQuiz()">查看结果</button>
+            <div id="error" class="error"></div>
+        </div>
+
+        <!-- Result Page -->
+        <div id="result" class="result">
+            <div class="result-card">
+                <div class="result-header">
+                    <h1>恭喜你发现了专属英雄！</h1>
+                    <p class="subtitle">你在王者荣耀中的灵魂角色</p>
+                </div>
+
+                <div class="hero-image-container">
+                    <img id="resultImage" src="" alt="" class="hero-image">
+                    <h2 id="resultName" class="hero-name"></h2>
+                </div>
+
+                <div class="result-content">
+                    <div class="analysis-section">
+                        <h2>📖 英雄解读</h2>
+                        <p id="resultDesc" class="analysis-text"></p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="restartQuiz()">重新测试</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>WZTI人格测试 · 仅供参考娱乐</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Questions
+        const QUESTIONS = [
+            {section: '第一区', dimension: 'E/I', question: '排位缺人，你会？', options: ['主动喊好友组队开黑', '宁愿单排，不愿主动社交']},
+            {section: '第一区', dimension: 'E/I', question: '对局结束后，你会？', options: ['和队友聊天互动', '直接退出，不做交流']},
+            {section: '第一区', dimension: 'E/I', question: '闲暇玩王者，更偏向？', options: ['多人五排、玩娱乐局', '独自上分、练习英雄']},
+            {section: '第一区', dimension: 'E/I', question: '打出精彩操作，你会？', options: ['分享给朋友、截图留念', '不以为意，默默继续游戏']},
+            {section: '第一区', dimension: 'E/I', question: '路人主动搭话，你会？', options: ['热情回应，交流打法', '简单应付，不想多聊']},
+            {section: '第一区', dimension: 'E/I', question: '战队赛、队内团建这类活动，你会？', options: ['积极参与', '尽量推脱回避']},
+            {section: '第一区', dimension: 'E/I', question: '心情不佳时玩游戏，你会？', options: ['找人组队一起玩', '独自游玩消化情绪']},
+
+            {section: '第二区', dimension: 'S/N', question: '挑选英雄优先考虑？', options: ['版本强度、胜率、操作手感', '技能设计、角色人设、外观风格']},
+            {section: '第二区', dimension: 'S/N', question: '对局里你更关注？', options: ['兵线、经济、视野、站位等细节', '整体战局、战术思路、出奇的打法']},
+            {section: '第二区', dimension: 'S/N', question: '学习新英雄，你会？', options: ['跟着教程练习出装与固定连招', '自己摸索，尝试原创玩法']},
+            {section: '第二区', dimension: 'S/N', question: '判断敌方下一步动作，依靠？', options: ['视野、走位、对局习惯等现实线索', '主观猜想、预判对方战术套路']},
+            {section: '第二区', dimension: 'S/N', question: '评价一局游戏，首先想到？', options: ['操作失误、经济差距等实际问题', '阵容搭配、整体战术的优劣']},
+            {section: '第二区', dimension: 'S/N', question: '看待新英雄 / 新皮肤，更在意？', options: ['建模质感、技能特效、使用手感', '背景故事、人物设定、剧情内容']},
+            {section: '第二区', dimension: 'S/N', question: '逆风想要翻盘，你认为靠？', options: ['稳住发育、抓细节找机会', '突发灵感、出奇招扭转局势']},
+
+            {section: '第三区', dimension: 'T/F', question: '队友频繁失误送人头，你会？', options: ['客观指出问题，以赢局为先', '顾及对方感受，不加以指责']},
+            {section: '第三区', dimension: 'T/F', question: '队友争抢位置产生矛盾，你会？', options: ['结合阵容合理分配位置', '顺着队友想法，避免产生不快']},
+            {section: '第三区', dimension: 'T/F', question: '好友练英雄拖累全队，你的态度？', options: ['介意对局结果', '只在意游玩的开心程度']},
+            {section: '第三区', dimension: 'T/F', question: '路人请求让位置或 buff，你会？', options: ['根据阵容需求决定是否同意', '心软答应，不愿拒绝他人']},
+            {section: '第三区', dimension: 'T/F', question: '做出对局决策，优先参考？', options: ['战术、阵容、胜率等理性条件', '队友情绪、团队相处氛围']},
+            {section: '第三区', dimension: 'T/F', question: '赛后复盘时，你会？', options: ['理性分析输赢的客观原因', '只记得游玩时的心情，不纠结对错']},
+            {section: '第三区', dimension: 'T/F', question: '对局中队友互相争吵，你会？', options: ['维持对局秩序，中立劝和', '共情弱势一方，被情绪带动']},
+
+            {section: '第四区', dimension: 'J/P', question: '开局之前，你会？', options: ['提前规划分路、打法与团战思路', '随机应变，走一步看一步']},
+            {section: '第四区', dimension: 'J/P', question: '安排游戏时间，你习惯？', options: ['固定时段上线，有明确上分目标', '随性上线，没有固定规划']},
+            {section: '第四区', dimension: 'J/P', question: '陷入逆风局，你会？', options: ['快速制定方案并严格执行', '顺势调整打法，不局限计划']},
+            {section: '第四区', dimension: 'J/P', question: '搭配出装和铭文，你习惯？', options: ['提前设置好固定套装，很少改动', '对局中根据局势随时更换']},
+            {section: '第四区', dimension: 'J/P', question: '组队游戏时，你更喜欢？', options: ['听从安排，执行既定战术', '自由发挥，不受规则约束']},
+            {section: '第四区', dimension: 'J/P', question: '定下冲段位的目标后，你会？', options: ['坚持完成目标', '兴致下降就选择放弃']},
+            {section: '第四区', dimension: 'J/P', question: '遭遇敌方突袭、偷家等突发情况，你会？', options: ['立刻决断并落实应对方法', '慢慢观察，尝试多种应对方式']},
+        ];
+
+        // Hero Data
+        const HERO_DATA = {
+            'estj': {name: '刘邦', desc: '作为汉室开国皇帝，你天生拥有领袖气质。在团队中你总能保持冷静，善于统筹全局，做出最理性的判断。你务实且果断，不喜欢拖泥带水，是团队中最可靠的存在。'},
+            'esfj': {name: '妲己', desc: '你热情开朗，善于与人交往，总能给身边的人带来温暖。你非常看重友情和团队和谐，愿意为了团队做出牺牲。你的存在就像妲己的魅惑技能一样，能让整个队伍凝聚在一起。'},
+            'istj': {name: '盾山', desc: '你沉稳可靠，默默守护着身边的人。你注重细节，做事有条理，从不轻易冒险。就像盾山一样，你是团队最坚实的后盾，总是在关键时刻站出来保护大家。'},
+            'isfj': {name: '孙膑', desc: '你温柔体贴，善于照顾他人的感受。你忠诚且有耐心，总是默默地为团队付出。虽然不喜欢出风头，但你的存在对团队至关重要，就像孙膑的加速和治疗一样不可或缺。'},
+            'estp': {name: '裴擒虎', desc: '你行动敏捷，善于抓住机会，适应能力极强。你喜欢冒险和挑战，总能在关键时刻做出最灵活的应对。就像裴擒虎一样，你人形态时稳健，虎形态时勇猛，是天生的行动派。'},
+            'esfp': {name: '艾琳', desc: '你活泼开朗，享受当下，总能给身边的人带来快乐。你喜欢热闹和社交，有很强的感染力。就像艾琳的舞蹈一样，你的存在能让整个团队的氛围变得轻松愉快。'},
+            'istp': {name: '李白', desc: '你冷静理性，善于分析，技术高超。你独立且自信，喜欢用自己的方式解决问题。就像李白的诗剑一样，你既有艺术气质又有实战能力，总能在关键时刻秀翻全场。'},
+            'isfp': {name: '公孙离', desc: '你有艺术气质，敏感细腻，追求自由。你善于观察，有很好的审美品味。就像公孙离的伞舞一样，你优雅且灵动，用自己独特的方式在团队中发挥作用。'},
+            'entj': {name: '武则天', desc: '你有战略眼光，决断力强，有大局观。你天生就是领导者，善于制定长远计划并带领团队执行。就像武则天的皇权一样，你的气场能震慑全场，让团队战无不胜。'},
+            'enfj': {name: '苏烈', desc: '你有凝聚力，温暖包容，有个人魅力。你善于激励他人，总能让团队保持积极向上的氛围。就像苏烈的不屈铁壁一样，你是团队的精神支柱，永远给大家带来希望。'},
+            'intj': {name: '诸葛亮', desc: '你是策划大师，独立思考，追求完美。你有敏锐的洞察力和出色的分析能力，总能预判局势。就像诸葛亮的谋略一样，你是团队的大脑，所有战术都在你的掌握之中。'},
+            'infj': {name: '王昭君', desc: '你理想主义，洞察人心，有坚定信念。你外表冷静但内心热情，用自己的方式守护着重要的东西。就像王昭君的冰雪技能一样，你既能冻结敌人，也能温暖队友。'},
+            'entp': {name: '安琪拉', desc: '你创新思维，善于辩论，机智灵活。你喜欢尝试新事物，总能想出意想不到的点子。就像安琪拉的魔法一样，你的想法充满创意，能给团队带来惊喜。'},
+            'enfp': {name: '小乔', desc: '你热情洋溢，创意无限，善于激励他人。你乐观开朗，总能看到事情好的一面。就像小乔的甜蜜技能一样，你的存在能让团队充满活力和快乐。'},
+            'intp': {name: '元歌', desc: '你逻辑思维，分析深入，求知欲强。你善于思考，喜欢探索事物的本质。就像元歌的傀儡术一样，你能从多个角度看问题，找到最佳解决方案。'},
+            'infp': {name: '甄姬', desc: '你理想主义，重感情，善于倾听。你内心丰富，有很强的同理心。就像甄姬的水技能一样，你温柔但有力量，能以柔克刚，用自己的方式影响着团队。'}
+        };
+
+        let answers = {};
+
+        function startQuiz() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('quiz').style.display = 'block';
+            renderQuestions();
+            updateProgress();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            let html = '';
+
+            QUESTIONS.forEach((q, index) => {
+                html += `<div class="question-card">
+                    <div class="question-number">第 ${index + 1} 题 / 共 ${QUESTIONS.length} 题</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption(${index}, 'A')" id="q${index}A">${q.options[0]}</div>
+                        <div class="option" onclick="selectOption(${index}, 'B')" id="q${index}B">${q.options[1]}</div>
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectOption(index, option) {
+            answers[index] = option;
+            document.getElementById(`q${index}A`).classList.remove('selected');
+            document.getElementById(`q${index}B`).classList.remove('selected');
+            document.getElementById(`q${index}${option}`).classList.add('selected');
+            updateProgress();
+            document.getElementById('error').style.display = 'none';
+        }
+
+        function updateProgress() {
+            const progress = (Object.keys(answers).length / QUESTIONS.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function submitQuiz() {
+            if (Object.keys(answers).length < QUESTIONS.length) {
+                document.getElementById('error').textContent = '请完成所有题目后再提交！';
+                document.getElementById('error').style.display = 'block';
+                return;
+            }
+
+            const personality = calculatePersonality();
+            const hero = HERO_DATA[personality.toLowerCase()];
+            showResult(hero, personality);
+        }
+
+        function calculatePersonality() {
+            const sections = {
+                'E/I': {'A': 0, 'B': 0},
+                'S/N': {'A': 0, 'B': 0},
+                'T/F': {'A': 0, 'B': 0},
+                'J/P': {'A': 0, 'B': 0}
+            };
+
+            for (let i = 0; i < QUESTIONS.length; i++) {
+                const dimension = QUESTIONS[i].dimension;
+                const answer = answers[i];
+                sections[dimension][answer]++;
+            }
+
+            let personality = '';
+            personality += sections['E/I']['A'] > sections['E/I']['B'] ? 'E' : 'I';
+            personality += sections['S/N']['A'] > sections['S/N']['B'] ? 'S' : 'N';
+            personality += sections['T/F']['A'] > sections['T/F']['B'] ? 'T' : 'F';
+            personality += sections['J/P']['A'] > sections['J/P']['B'] ? 'J' : 'P';
+
+            return personality;
+        }
+
+        function showResult(hero, personality) {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('resultName').textContent = hero.name;
+            document.getElementById('resultDesc').textContent = hero.desc;
+            document.getElementById('resultImage').src = `wzti/${personality.toLowerCase()}/${hero.name}.jpg`;
+            document.getElementById('resultImage').alt = hero.name;
+        }
+
+        function restartQuiz() {
+            answers = {};
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('landing').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
